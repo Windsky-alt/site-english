@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>工地英语 · 每日 30 分钟</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>云际 · Airside · 每日 30 分钟</title>
 <meta name="theme-color" content="#00776a">
-<meta name="apple-mobile-web-app-title" content="工地英语">
+<meta name="apple-mobile-web-app-title" content="云际">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -22,11 +22,11 @@ button,summary{touch-action:manipulation}button{min-height:42px}
 #mobileApp h3{font-size:18px;margin-top:20px}#mobileApp p{font-size:14px;color:#486578}#mobileApp hr{border:0;border-top:1px solid #dae7e9}#transferMsg{display:block;color:#00695c;margin-top:10px;font-weight:600}#mobileApp button{min-height:44px}#mobileApp [hidden]{display:none}#pickBackup{width:1px;height:1px;overflow:hidden;position:absolute;opacity:0;pointer-events:none}
 @media(max-width:550px){header>div{gap:5px}header b{font-size:16px}header button{font-size:14px;padding:7px 9px}#appbar{margin-top:10px}#appbar button{font-size:13px;min-height:40px}#mobileApp{padding:18px}#mobileApp .row{gap:7px}#mobileApp h2{font-size:18px}#hero{padding:21px}#body article{padding:17px}#nav button{font-size:13px}input{font-size:16px}body:not(.rest) #study .goal{display:none}#body .row button{font-size:14px;min-height:44px}#body .row{gap:7px}#menu,#history{max-height:88dvh}#study>div:first-child{min-width:0}#study #calendar{white-space:nowrap}}
 @media(max-width:360px){header .brand{display:none}#study button,#body .row button{font-size:13px;padding:8px 6px}#nav{gap:2px}#nav button{font-size:12px}#appbar button{padding:6px}#offline{font-size:12px}}
-</style>
-<header><div><span class="brand"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 17h20M4 15a8 8 0 0 1 16 0M10 12V5h4v7M6 20h12"/></svg></span><b>工地英语</b><small>新加坡机场项目 · 产品经理</small><button class="push" onclick="go(today)">今天</button><button onclick="catalog()">课程目录 ☰</button></div></header>
+.wordmark{white-space:nowrap;letter-spacing:.06em}.wordmark span{color:#00776a;font-weight:600;font-size:.88em;letter-spacing:.015em}@media(max-width:375px){header .brand{display:none}.wordmark{letter-spacing:0}}</style>
+<header><div><span class="brand"><svg width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 17h20M4 15a8 8 0 0 1 16 0M10 12V5h4v7M6 20h12"/></svg></span><b class="wordmark">云际 <span>· Airside</span></b><small>新加坡机场项目 · 产品经理</small><button class="push" onclick="go(today)">今天</button><button onclick="catalog()">课程目录 ☰</button></div></header>
 <main><div class="row" id="appbar"><span id="offline" role="status">正在准备离线课程</span><button id="appinfo" class="push" onclick="openApp()">iPhone 安装与备份</button></div>
 <dialog id="mobileApp" aria-labelledby="appname">
-<div class="row"><img width="48" height="48" src="./icon-180.png" alt=""><h2 id="appname">工地英语</h2><button class="push" onclick="$('mobileApp').close()">关闭 ×</button></div>
+<div class="row"><img width="48" height="48" src="./icon-180.png" alt=""><h2 id="appname">云际 · Airside</h2><button class="push" onclick="$('mobileApp').close()">关闭 ×</button></div>
 <div id="instructions"><h3>添加到 iPhone 主屏幕</h3><ol>
 <li>用 Safari 打开此页，轻点<strong>共享</strong>按钮（方框上箭头）。也可以在页面菜单中找到「共享」。</li>
 <li>选择<strong>添加到主屏幕</strong>。若看到「作为网页 App 打开」，保持开启，再点「添加」。</li>
@@ -216,7 +216,7 @@ async function setupApp(){
   const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
   const failed=new Promise((_,reject)=>{const sw=reg.installing;if(sw)sw.addEventListener('statechange',()=>{if(sw.state==='redundant')reject()})});
   await Promise.race([navigator.serviceWorker.ready,failed]);
-  const hit=await caches.match(new URL('./?v=4',location.href).href);
+  const hit=await caches.match(new URL('./?v=5',location.href).href);
   offlineState(hit?'离线可用 · 17 课':'请联网重新打开',!!hit);
  }catch{offlineState('离线未就绪，请联网刷新')}finally{clearTimeout(timeout)}
 }
@@ -228,7 +228,7 @@ function exportStudy(){
   const records=Object.fromEntries(Object.keys(localStorage).filter(k=>backupKey.test(k)).map(k=>[k,get(k)]));
   if(!Object.keys(records).length){reportStudy('还没有学习记录，练习后就可以导出了。');return}
   const file=new Blob([JSON.stringify({format:'site-english-1',records})],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='site-english-'+ymd(day())+'.json';
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='Airside-'+ymd(day())+'.json';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
   reportStudy('请保存备份文件，或通过共享菜单存储到「文件」。')
  }catch{reportStudy('导出失败，请检查浏览器是否允许存储文件。')}
@@ -278,6 +278,6 @@ $('pickBackup').onchange=async e=>{
     reportStudy('未能完成导入，请检查设备存储空间。')
    }
   }
- }catch{reportStudy('无法导入。请选择从工地英语导出的 JSON 备份文件。')}
+ }catch{reportStudy('无法导入。请选择从「云际」导出的 JSON 备份文件。')}
 };
 </script></html>
