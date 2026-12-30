@@ -1,5 +1,5 @@
-const family='windsky-site-english-',version=family+'6.0.0';
-const base=self.registration.scope,home=base+'?v=6';
+const family='windsky-site-english-',version=family+'8.0.0';
+const base=self.registration.scope,home=base+'?v=8';
 const files=['manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(path=>base+path);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version);
