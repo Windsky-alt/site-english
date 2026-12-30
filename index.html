@@ -659,7 +659,7 @@ function page(course,navIndex){
 }
 function modal(title,content,type=''){
  pause();stop();interruptMic6();clearInterval(timer8)
- pop.dataset.type=type;pop.innerHTML=`<div class="between"><h2>${title}</h2><button aria-label="关闭" onclick="pop.close()">${ico('close')}</button></div>${content}`
+ pop.dataset.type=type;pop.innerHTML=`<div class="between"><h2>${title}</h2><button aria-label="关闭" onclick="popClose8()">${ico('close')}</button></div>${content}`
  pop.showModal()
 }
 function boot(){
